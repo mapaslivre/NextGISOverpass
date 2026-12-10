@@ -1,0 +1,11 @@
+build/
+dist/
+bin/
+out/
+target/
+*.class
+*.jar
+.idea/
+*.iml
+.vscode/
+lib/

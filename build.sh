@@ -37,7 +37,7 @@ Plugin-Icon: images/nextgisoverpass.png
 Plugin-Link: https://github.com/mapaslivre/NextGISOverpass
 Plugin-Canloadatruntime: true
 Plugin-Date: $(date -u +%Y-%m-%dT%H:%M:%SZ)
-Author: Raphael (Santamariense) - MapasLivre
+Author: Raphael de Assis (raphaelmirc) <raphael@umbraosm.com.br>
 EOF
 
 jar cfm dist/NextGISOverpass.jar build/MANIFEST.MF -C build/classes .

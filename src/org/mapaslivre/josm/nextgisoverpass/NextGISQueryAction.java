@@ -1,4 +1,6 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Raphael de Assis <raphael@umbraosm.com.br>
+// Plugin NextGISOverpass para o JOSM. Veja o arquivo LICENSE.
 package org.mapaslivre.josm.nextgisoverpass;
 
 import static org.openstreetmap.josm.tools.I18n.tr;
@@ -24,7 +26,7 @@ import org.openstreetmap.josm.actions.downloadtasks.DownloadOsmTask;
 import org.openstreetmap.josm.actions.downloadtasks.PostDownloadHandler;
 import org.openstreetmap.josm.data.Bounds;
 import org.openstreetmap.josm.gui.MainApplication;
-import org.openstreetmap.josm.gui.download.DownloadParams;
+import org.openstreetmap.josm.actions.downloadtasks.DownloadParams;
 import org.openstreetmap.josm.io.OverpassDownloadReader;
 import org.openstreetmap.josm.spi.preferences.Config;
 import org.openstreetmap.josm.tools.Shortcut;

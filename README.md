@@ -141,27 +141,32 @@ NextGISOverpass/
 
 ## Licença
 
-Este plugin é distribuído sob a **[Licença MIT](LICENSE)**.
+Este plugin é software livre, distribuído sob a **[GNU General Public License v2](LICENSE) ou posterior** (GPL-2.0-or-later), a mesma licença do JOSM.
 
-### O que a licença MIT permite
+Copyright © 2026 Raphael de Assis.
 
-A MIT é uma licença de software livre curta e permissiva. Qualquer pessoa pode:
+### O que a GPL v2 permite
+
+Qualquer pessoa pode:
 
 - ✅ **usar** o plugin para qualquer finalidade, inclusive comercial;
-- ✅ **copiar e distribuir** o plugin;
-- ✅ **modificar** o código e criar versões derivadas;
-- ✅ **incorporar** o código em outros projetos, livres ou não.
+- ✅ **estudar e modificar** o código;
+- ✅ **copiar e distribuir** o plugin, original ou modificado.
 
-A única condição é **manter o aviso de copyright e o texto da licença** nas cópias do código. O software é fornecido **"no estado em que se encontra"**, sem garantia de qualquer tipo.
+### O que a GPL v2 exige
 
-### A MIT é compatível com o OpenStreetMap?
+- 🔓 Quem distribuir o plugin, original ou modificado, deve **disponibilizar também o código-fonte**.
+- 🔁 Versões modificadas devem continuar sob a **mesma licença GPL**. Ninguém pode pegar este código e fechá-lo em um software proprietário.
+- 📄 Os avisos de copyright e o texto da licença devem ser mantidos.
 
-Sim. São duas coisas diferentes:
+O software é fornecido **sem garantia** de qualquer tipo. Veja o texto completo no arquivo [LICENSE](LICENSE).
 
-- **O código do plugin** está sob a **MIT**.
-- **Os dados do OpenStreetMap** que você baixa com o plugin continuam sob a **[ODbL](https://opendatacommons.org/licenses/odbl/)** (Open Database License), © colaboradores do OpenStreetMap. A licença do plugin não muda a licença dos dados. Qualquer uso dos dados deve seguir a ODbL e as regras de [atribuição do OSM](https://www.openstreetmap.org/copyright).
+### A GPL v2 é compatível com o OpenStreetMap e o JOSM?
 
-Também não há conflito com o JOSM, que é distribuído sob a GPL v2 ou posterior: a MIT é compatível com a GPL, então um plugin MIT pode ser usado com o JOSM sem problema.
+Sim.
+
+- **JOSM:** o JOSM é distribuído sob a GPL v2 ou posterior, então o plugin usa a mesma licença do programa principal, como a maioria dos plugins JOSM.
+- **Dados do OpenStreetMap:** a licença do plugin vale só para o **código**. Os **dados** que você baixa com o plugin continuam sob a **[ODbL](https://opendatacommons.org/licenses/odbl/)** (Open Database License), © colaboradores do OpenStreetMap. Qualquer uso dos dados deve seguir a ODbL e as regras de [atribuição do OSM](https://www.openstreetmap.org/copyright).
 
 ---
 
@@ -169,4 +174,11 @@ Também não há conflito com o JOSM, que é distribuído sob a GPL v2 ou poster
 
 Sugestões, erros e melhorias são bem-vindos pelas [Issues](https://github.com/mapaslivre/NextGISOverpass/issues) e Pull Requests.
 
-Desenvolvido por **Raphael (Santamariense)** — [MapasLivre](https://github.com/mapaslivre) / UMBRAOSM.
+---
+
+## Desenvolvedor
+
+- **Raphael de Assis** — <raphael@umbraosm.com.br>
+- **ID OSM:** [raphaelmirc](https://www.openstreetmap.org/user/raphaelmirc)
+- **Licença:** GPL v2 ou posterior (como o JOSM)
+- [MapasLivre](https://github.com/mapaslivre) / UMBRAOSM

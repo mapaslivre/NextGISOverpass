@@ -58,25 +58,46 @@ https://overpass.nextgis.com/my-abc123/api/
 
 ---
 
-## 3. Configurar e usar
+## 3. Adicionar a chave da API (obrigatório)
 
-O plugin adiciona dois itens no menu **Mais ferramentas** (*More tools*) do JOSM:
+> 🔑 **O plugin só funciona depois que você adiciona a sua chave da API da NextGIS.** Faça este passo uma vez, antes da primeira consulta.
+
+1. No JOSM, abra o menu **NextGIS Overpass → Configurar chave da API...**
+2. Cole a sua chave. Pode ser só a chave ou o endereço completo `https://overpass.nextgis.com/my-SUACHAVE/api/`.
+3. Clique em **Testar conexão**. Deve aparecer **"Conexão OK — a chave funciona."**
+4. Clique em **OK** para salvar.
+
+A chave fica salva nas preferências do seu JOSM. Você não precisa digitar de novo nas próximas vezes. Se tentar fazer uma consulta sem chave, o plugin abre essa janela automaticamente.
+
+---
+
+## 4. Usar o plugin
+
+O plugin cria o menu **NextGIS Overpass** na barra de menus do JOSM (ao lado de **Ajuda**):
 
 | Item do menu | Para que serve |
 |---|---|
-| **NextGIS Overpass: configurar chave da API...** | Cole a sua chave (ou o endereço completo `https://overpass.nextgis.com/my-SUACHAVE/api/`). O botão **Testar conexão** confere se a chave funciona. |
-| **NextGIS Overpass: consulta...** | Abre a janela de consulta. Escreva uma consulta Overpass ou escolha um dos exemplos e clique em **Executar**. |
+| **Consulta Overpass...** | Abre a janela de consulta. Escreva uma consulta Overpass ou escolha um dos exemplos e clique em **Executar**. |
+| **Configurar chave da API...** | Adiciona, troca ou testa a sua chave da NextGIS. |
+| **Sobre o NextGIS Overpass...** | Mostra a versão, o desenvolvedor, o contato, a data de criação e a licença do plugin. |
 
-Passo a passo:
+Passo a passo, **depois de adicionar a chave**:
 
-1. Vá em **Mais ferramentas → NextGIS Overpass: configurar chave da API...**, cole a sua chave, clique em **Testar conexão** e depois em **OK**.
-2. Aproxime o mapa da área que você quer consultar.
-3. Vá em **Mais ferramentas → NextGIS Overpass: consulta...**.
-4. Escreva a consulta ou escolha um exemplo na lista (escolas, vias sem nome, endereços, postes, bairros de uma cidade).
-5. Marque **Baixar em nova camada** se quiser os dados em uma camada separada.
-6. Clique em **Executar**. Os dados aparecem no JOSM, numa camada chamada **NextGIS Overpass**.
+1. Aproxime o mapa da área que você quer consultar.
+2. Vá em **NextGIS Overpass → Consulta Overpass...**
+3. Escreva a consulta ou escolha um exemplo na lista: escolas, vias sem nome, endereços, postos de saúde ou bairros de uma cidade.
+4. Marque **Baixar em nova camada** se quiser os dados em uma camada separada.
+5. Clique em **Executar**. Os dados aparecem no JOSM, numa camada chamada **NextGIS Overpass**.
 
-Se a chave ainda não estiver configurada, a janela da chave abre sozinha na primeira consulta.
+### Janela de consulta
+
+![Janela de consulta do plugin NextGIS Overpass no JOSM](docs/janela-consulta.png)
+
+### Janela "Sobre"
+
+O botão **Sobre**, no canto superior direito da janela de consulta, mostra os dados do plugin:
+
+![Janela Sobre do plugin NextGIS Overpass](docs/janela-sobre.png)
 
 ### Atalhos que funcionam na consulta
 
@@ -127,11 +148,13 @@ VERSION=1.0.1 ./build.sh
 ```
 NextGISOverpass/
 ├── build.sh                 # script de compilação
+├── docs/                    # imagens usadas no README
 ├── images/                  # ícone do plugin
 ├── src/org/mapaslivre/josm/nextgisoverpass/
-│   ├── NextGISOverpassPlugin.java   # classe principal (adiciona os menus)
+│   ├── NextGISOverpassPlugin.java   # classe principal (cria o menu NextGIS Overpass)
 │   ├── NextGISQueryAction.java      # janela de consulta e download
 │   ├── ConfigureKeyAction.java      # janela da chave + teste de conexão
+│   ├── AboutDialog.java             # janela "Sobre"
 │   └── NextGISConfig.java           # preferências e montagem do endereço da API
 ├── LICENSE
 └── README.md

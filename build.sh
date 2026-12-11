@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.1.3}"
 JOSM_JAR="lib/josm-tested.jar"
 
 mkdir -p lib

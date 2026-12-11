@@ -36,7 +36,7 @@ public class ConfigureKeyAction extends JosmAction {
     private static final String TEST_QUERY = "[out:json][timeout:25];node(1);out ids;";
 
     public ConfigureKeyAction() {
-        super(tr("NextGIS Overpass: configurar chave da API..."), (String) null,
+        super(tr("Configurar chave da API..."), (String) null,
                 tr("Informe a sua chave pessoal do Overpass da NextGIS"),
                 Shortcut.registerShortcut("tools:nextgisoverpass_key",
                         tr("NextGIS Overpass: configurar chave"),

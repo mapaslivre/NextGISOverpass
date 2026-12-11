@@ -13,6 +13,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.concurrent.Future;
 
+import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -45,14 +46,14 @@ public class NextGISQueryAction extends JosmAction {
             "[out:xml][timeout:90];\n(\n  way[\"highway\"~\"^(residential|tertiary|secondary|primary|unclassified|living_street)$\"][!\"name\"]({{bbox}});\n);\nout meta;\n>;\nout meta qt;"},
         {tr("Endereços (número) na área visível"),
             "[out:xml][timeout:90];\n(\n  nwr[\"addr:housenumber\"]({{bbox}});\n);\nout meta;\n>;\nout meta qt;"},
-        {tr("Postes de energia na área visível"),
-            "[out:xml][timeout:90];\n(\n  node[\"power\"=\"pole\"]({{bbox}});\n);\nout meta;"},
+        {tr("Postos de saúde na área visível"),
+            "[out:xml][timeout:90];\n(\n  nwr[\"amenity\"=\"clinic\"]({{bbox}});\n  nwr[\"healthcare\"~\"^(clinic|centre)$\"]({{bbox}});\n);\nout meta;\n>;\nout meta qt;"},
         {tr("Bairros de uma cidade (troque Recife)"),
             "[out:xml][timeout:180];\n{{geocodeArea:Recife, Pernambuco}}->.a;\n(\n  nwr[\"place\"~\"^(suburb|neighbourhood|quarter)$\"](area.a);\n  relation[\"boundary\"=\"administrative\"][\"admin_level\"=\"10\"](area.a);\n);\nout meta;\n>;\nout meta qt;"},
     };
 
     public NextGISQueryAction() {
-        super(tr("NextGIS Overpass: consulta..."), (String) null,
+        super(tr("Consulta Overpass..."), (String) null,
                 tr("Fazer uma consulta Overpass no servidor da NextGIS"),
                 Shortcut.registerShortcut("tools:nextgisoverpass_query",
                         tr("NextGIS Overpass: consulta"),
@@ -88,9 +89,18 @@ public class NextGISQueryAction extends JosmAction {
         JCheckBox newLayer = new JCheckBox(tr("Baixar em nova camada"),
                 Config.getPref().getBoolean(NextGISConfig.PREF_NEW_LAYER, true));
 
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        top.add(examples);
-        top.add(newLayer);
+        JButton about = new JButton(tr("Sobre"));
+        about.setToolTipText(tr("Desenvolvedor, contato e licença do plugin"));
+        about.addActionListener(ev -> AboutDialog.show(about));
+
+        JPanel top = new JPanel(new BorderLayout());
+        JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        left.add(examples);
+        left.add(newLayer);
+        JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        right.add(about);
+        top.add(left, BorderLayout.CENTER);
+        top.add(right, BorderLayout.EAST);
 
         JLabel info = new JLabel("<html>"
                 + tr("Servidor: overpass.nextgis.com — chave {0}", NextGISConfig.mask(NextGISConfig.getKey()))
